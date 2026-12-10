@@ -1,5 +1,13 @@
 # VisionGuard: Diabetic Retinopathy Grading via Knowledge Distillation
 
+## Review the project
+
+Compare the reported APTOS grading result with the performance drop in the EyePACS mixing experiment.
+
+**Try it.** Open the review walkthrough for the reported comparison and then inspect the teacher and student notebooks. This is a research project. The walkthrough does not accept patient images or run inference.
+
+For a browser-only walkthrough, clone or download the repository and open [`review/index.html`](review/index.html). The example cases require no account or API key.
+
 VisionGuard is an on-device diabetic retinopathy (DR) grading system designed for deployment on low-resource Android hardware, aimed at making DR screening more accessible in settings without specialist ophthalmology equipment or reliable connectivity.
 
 Diabetic retinopathy is a leading cause of preventable blindness, and early grading of severity from a retinal fundus image is critical for timely treatment. Most high-accuracy DR grading models are large and require cloud inference, which is impractical in low-connectivity or low-resource clinical settings. VisionGuard addresses this by using **knowledge distillation** to compress a large, high-capacity EfficientNet-B4 teacher model into a lightweight MobileNetV3-Small student — small enough to run directly on a mid-range Android phone via ONNX Runtime, without sacrificing grading accuracy.
