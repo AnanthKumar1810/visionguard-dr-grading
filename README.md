@@ -61,25 +61,10 @@ A core principle of this project is to document what *didn't* work alongside wha
 
 - **Preprocessing inconsistency (flagged, not yet resolved):** A discrepancy was identified between the teacher and student training notebooks: the teacher notebook applies circle-cropping *before* green-channel extraction, while the student notebook does not apply circle-cropping at all before this step. This is flagged here as a known issue for future correction, since consistent preprocessing between teacher and student is important for clean distillation.
 
-## Repository Structure
+## Notebook entry points
 
-```
-visionguard-dr-grading/
-├── README.md
-├── requirements.txt
-├── notebooks/
-│   ├── 01_teacher_efficientnet_b4.ipynb
-│   ├── 02_student_distillation.ipynb
-│   ├── 03_module1_calibration_finetuning.ipynb
-│   ├── 04_module4_ood_detection.ipynb
-│   └── ...
-├── src/
-│   ├── preprocessing.py
-│   ├── onnx_export.py
-│   └── android_inference/
-└── docs/
-    └── architecture_diagram.png
-```
+- [Teacher experiment](diabeticr-3.ipynb) includes a historical export error caused by a missing onnxscript dependency. Install the dependencies in the notebook kernel before rerunning.
+- [Student experiment](final-dr-student-model-end-game%20%281%29.ipynb) requires the corresponding teacher weights. Review the input and output paths for your notebook environment.
 
 ## Reproducing This Work
 
@@ -90,9 +75,9 @@ visionguard-dr-grading/
    pip install -r requirements.txt
    ```
 2. Download the [APTOS 2019 dataset](https://www.kaggle.com/c/aptos2019-blindness-detection) from Kaggle.
-3. Run notebooks in order starting with `01_teacher_efficientnet_b4.ipynb`.
+3. Run the teacher notebook first and check the saved checkpoint before starting the student notebook. The requirements cover training and ONNX export. Downstream TFLite conversion needs a separate compatible conversion environment.
 
-Trained model weights are not stored in this repository (see `.gitignore`). [Add link here once weights are hosted — e.g. Hugging Face Hub, Kaggle Datasets, or GitHub Releases.]
+Trained model weights are not stored in this repository (see `.gitignore`). 
 
 ## Status
 
