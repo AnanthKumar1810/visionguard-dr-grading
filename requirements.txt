@@ -1,0 +1,17 @@
+# Use a Python environment with PyTorch builds suitable for your hardware.
+torch
+torchvision
+timm
+albumentations
+grad-cam
+opencv-python-headless
+scikit-learn
+numpy
+pandas
+matplotlib
+tqdm
+ipywidgets
+ipykernel
+onnx
+onnxscript
+onnxruntime
